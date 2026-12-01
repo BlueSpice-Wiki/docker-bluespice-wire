@@ -11,4 +11,6 @@ if [ -d /run/secrets/ ]; then
 fi
 
 echo "Starting Wire server..."
-node /app/wire/src/wire.mjs
+trap '[[ "$$" -eq 1 ]] && kill -TERM -1 2>/dev/null; exit 143' TERM INT
+node /app/wire/src/wire.mjs &
+wait
